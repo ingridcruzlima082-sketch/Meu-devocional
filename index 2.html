@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu devocional</title>
+<meta name="claude:search" content="Um app pessoal de devocional diário em português. A pessoa marca a leitura do plano Bíblia em 1 ano, escreve no diário o versículo, a reflexão e a aplicação, mantém uma lista de pedidos de oração e acompanha quantos dias seguidos fez o devocional. Faixa ameixa no topo, painéis brancos e destaque coral; parecido com um diário espiritual ou app de quiet time.">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADRklEQVR4Xu3cYU7bShiF4VCxDdgIrACkLrYSO2AlrKSqIqGCScbH8SRjf8/zO3F7nZN3fGnVu6eHlwP85JfbwinGgXGQUw6Ug5xyoBzklAPlIKccX7z/zm/hfhkHjpUZjtkQj0/KgXK0/B8M8ThSDpSDnHL8/BDqZHGscI5ynIyEeBgHHkjJVS/H+bOj+MlSfRycUXocc8Iw5zV7VXocnGcc+L+VifnnxfxX7oxyoBxfpTFIX78PyoFykKtYjmVnxLJ3bVq5cVzyGV/y3i2qNY7LP93Lr7AhtcZBpNA41vrSr3Wd8RUaB6kq41j3677u1YZVZRwsYBzU/glpj1OgxzVHoxzULgfLKAfKQU45UA5yyoFykCtRjuc/+Y1p6XHN0ZQYB8sYB+WfOdY9Bda92rCUg/LlOBxW+7oXyYZ/TZBzah0rl3/pL7/ChtQax4WHS6llFD1Wln3Gy961aR3L8f7xNuytST/p9PXX1O8+33f9z5j+vp8fX7v+ivMdP+/mXwUdbRb9pjDVdxxTo83lzERGmMU1p3D7cTTncpO0jLCDo9uu4Ztrl6NptLR0NdQURixH027mMvgUNjmO5kn076cXwzznftrcFHYyjgHnsoMp7HYczbmsnpZdrmH0B9JOLnxwqTCFQuVoOjOXmlOY6vjjc7bOODjJODAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+Ugd5+/Za7nx9dvL33/eJv7Zk6b3thOOo5jylwWuNoUpq46juZcpOVwuOUavrnxOL4pmJYbhqFprHE003I4bLsuI09huGNlgQ3VZVtT2MM4hq3L1qewz3E059LpOXd/axj6gbSTVU6i3U+hSjmamnMpOIWpu6eHl+atpCZ/8MZJxoFxkFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHJw0l9nNJRhfj4ozgAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Devocional">
+<meta name="theme-color" content="#3b1d4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Literata:ital,opsz,wght@0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f3f8;--card:#fff;--ink:#1e1424;--mut:#6c5d75;--line:#e6dcec;--plum:#3b1d4a;--acc:#ff6b4a;--acc2:#c8432a;--ok:#2e7d5b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#140c19;--card:#21152a;--ink:#f1eaf5;--mut:#b3a3bd;--line:#3a2a45;--acc2:#ff8a6e;--ok:#6fd3a5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#140c19;--card:#21152a;--ink:#f1eaf5;--mut:#b3a3bd;--line:#3a2a45;--acc2:#ff8a6e;--ok:#6fd3a5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--plum);color:#fff;padding:28px 0 26px}
+header .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+header h1{font:800 clamp(32px,6vw,46px)/1.05 Figtree,sans-serif}
+#hoje-data{color:#e5d3ee;margin-top:6px}
+.streak{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:18px;padding:10px 18px}
+.streak b{font-size:44px;line-height:1;color:var(--acc)}
+.streak span{font-size:14px;line-height:1.3;color:#f1e4f7}
+.flame{width:30px;height:38px}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Meu devocional</h1>
+      <div id="hoje-data"></div>
+    </div>
+    <div class="streak" aria-live="polite">
+      <svg class="flame" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 2c2 7 11 11 11 22a11 11 0 0 1-22 0c0-6 3-9 5-11 0 4 2 6 4 6-1-6 0-12 2-17z" fill="#ff6b4a"/><path d="M15 20c1 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3 0-5 1-7z" fill="#ffc06a"/></svg>
+      <b id="streak-n">0</b><span id="streak-t">dias<br>seguidos</span>
+    </div>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;color:var(--mut);border-radius:0;border-bottom:3px solid transparent;padding:0 14px;flex:1 0 auto}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+main{padding:22px 0 60px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.card h2{font-size:22px;margin-bottom:12px}
+.lbl{font-size:13px;color:var(--mut);font-weight:600}
+.pri{background:var(--acc);color:#2a0d05}
+.sec{background:transparent;border:1.5px solid var(--line)}
+.done{background:var(--ok);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mut)}
+#status{font-size:13px;color:var(--mut);padding:8px 0 0}
+</style>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" data-v="hoje" aria-selected="true">Hoje</button>
+  <button role="tab" data-v="diario" aria-selected="false">Diário</button>
+  <button role="tab" data-v="plano" aria-selected="false">Plano</button>
+  <button role="tab" data-v="oracao" aria-selected="false">Oração</button>
+</div></nav>
+
+<main><div class="wrap">
+<div id="status">Carregando seus dados…</div>
+
+<style>
+.reading{background:var(--plum);color:#fff;border:0}
+.reading .lbl{color:#e5d3ee}
+.passage{font:500 clamp(26px,5vw,38px)/1.15 Literata,Georgia,serif;margin:8px 0 16px}
+.late{margin-top:12px;font-size:14px;color:#ffd2c6}
+.late a{color:#fff}
+.field{display:block;margin-bottom:14px}
+.field input,.field textarea{display:block;width:100%;margin-top:5px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+#salvo{color:var(--ok);font-weight:600}
+</style>
+<section id="v-hoje">
+  <div class="card reading" id="leitura"></div>
+
+  <form class="card" id="form-diario">
+    <h2 id="form-titulo">Diário de hoje</h2>
+    <div class="two">
+      <label class="field"><span class="lbl">Versículo-chave</span><input id="f-ref" placeholder="Ex.: Salmos 23:1"></label>
+      <label class="field"><span class="lbl">Texto do versículo</span><input id="f-verso" placeholder="Copie aqui o versículo que falou com você"></label>
+    </div>
+    <label class="field"><span class="lbl">O que Deus me falou</span><textarea id="f-reflexao"></textarea></label>
+    <label class="field"><span class="lbl">Como vou aplicar hoje</span><textarea id="f-aplicacao"></textarea></label>
+    <label class="field"><span class="lbl">Minha oração</span><textarea id="f-oracao"></textarea></label>
+    <div class="row"><button class="pri" type="submit">Salvar no diário</button><button class="sec" type="button" id="f-cancelar" hidden>Cancelar edição</button><span id="salvo" aria-live="polite"></span></div>
+  </form>
+
+  <div class="card"><h2>Orando por</h2><div id="hoje-oracoes"></div></div>
+</section>
+
+<style>
+#busca{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:16px}
+.ent .d{font-size:13px;color:var(--mut);font-weight:600}
+.ent h3{font:500 20px/1.25 Literata,Georgia,serif;margin:4px 0 8px}
+.ent blockquote{margin:0 0 10px;padding-left:12px;border-left:3px solid var(--acc);font:italic 400 17px/1.5 Literata,Georgia,serif}
+.ent p{margin:0 0 8px;white-space:pre-wrap}
+.ent p b{display:block;font-size:13px;color:var(--mut)}
+.mini{min-height:44px;padding:0 12px;font-size:14px;background:none;color:var(--acc2)}
+.vazio{color:var(--mut);text-align:center;padding:30px 10px}
+</style>
+<section id="v-diario" hidden>
+  <input id="busca" type="search" placeholder="Buscar no diário" aria-label="Buscar no diário">
+  <div id="lista-diario"></div>
+  <div class="card" id="backup" hidden>
+    <h2>Backup</h2>
+    <p class="note">Suas anotações ficam salvas só neste aparelho. Para levar para outro aparelho, exporte aqui e importe lá. Faça um backup de vez em quando.</p>
+    <div class="row"><button class="pri" type="button" id="exportar">Exportar backup</button><label class="sec" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;cursor:pointer">Importar backup<input type="file" id="importar" accept=".json,application/json" hidden></label></div>
+    <p class="note" id="backup-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+.prog{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.prog div{height:100%;background:var(--acc);border-radius:9px}
+.big{font-size:40px;font-weight:800;line-height:1}
+.dias{list-style:none;margin:0;padding:0}
+.dias li{display:flex;gap:12px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line)}
+.dias li.atual{background:rgba(255,107,74,.14);border-radius:10px}
+.dias input{width:24px;height:24px;accent-color:var(--acc);flex:none}
+.dias label{flex:1;display:flex;flex-wrap:wrap;gap:2px 12px;cursor:pointer;min-height:40px;align-items:center}
+.dias .n{font-size:13px;color:var(--mut);width:110px}
+.dias .lido{color:var(--mut);text-decoration:line-through}
+#inicio{padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+</style>
+<section id="v-plano" hidden>
+  <div class="card">
+    <h2>Bíblia em 1 ano</h2>
+    <div class="row" style="justify-content:space-between"><div><span class="big" id="pct">0%</span> <span class="note" id="pct-t"></span></div></div>
+    <div class="prog"><div id="barra" style="width:0%"></div></div>
+    <div class="row" style="margin-top:12px"><label class="lbl" for="inicio">Início do plano</label><input type="date" id="inicio"><button class="sec" id="salvar-inicio" type="button">Alterar</button></div>
+  </div>
+  <div class="card"><ul class="dias" id="dias"></ul></div>
+</section>
+
+<style>
+.pd{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pd:last-child{border:0}
+.pd .t{flex:1;white-space:pre-wrap}
+.pd .m{font-size:13px;color:var(--mut)}
+.resp .t{color:var(--mut)}
+.chk{color:var(--ok);font-weight:800}
+</style>
+<section id="v-oracao" hidden>
+  <form class="card" id="form-pedido">
+    <h2>Novo pedido</h2>
+    <label class="field"><span class="lbl">Por quem ou pelo quê vou orar</span><textarea id="p-texto" style="min-height:64px"></textarea></label>
+    <button class="pri" type="submit">Adicionar</button>
+  </form>
+  <div class="card"><h2>Orando</h2><div id="lista-ativa"></div></div>
+  <div class="card"><h2>Respondidas</h2><div id="lista-resp"></div></div>
+</section>
+
+<style>
+#dlg{position:fixed;inset:0;background:rgba(10,4,14,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+#dlg[hidden]{display:none}
+#dlg .card{max-width:420px;width:100%;margin:0}
+</style>
+<div id="dlg" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h2 id="dlg-t"></h2><p id="dlg-p" class="note"></p><div class="row"><button class="pri" id="dlg-ok">Apagar</button><button class="sec" id="dlg-no">Cancelar</button></div></div></div>
+
+</div></main>
+
+<script>
+{
+const LIVROS=[["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],["Eclesiastes",12],["Cânticos",8],["Isaías",66],["Jeremias",52],["Lamentações",5],["Ezequiel",48],["Daniel",12],["Oséias",14],["Joel",3],["Amós",9],["Obadias",1],["Jonas",4],["Miquéias",7],["Naum",3],["Habacuque",3],["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]];
+const CAPS=[];LIVROS.forEach(([l,n])=>{for(let c=1;c<=n;c++)CAPS.push([l,c])});
+const T=CAPS.length;
+const PLANO=Array.from({length:365},(_,d)=>{
+  const a=Math.floor(d*T/365),b=Math.floor((d+1)*T/365);
+  const g=[];for(let i=a;i<b;i++){const [l,c]=CAPS[i];const u=g[g.length-1];if(u&&u.l===l&&u.f===c-1)u.f=c;else g.push({l,i:c,f:c})}
+  return g.map(x=>x.l+" "+(x.i===x.f?x.i:x.i+"–"+x.f)).join("; ");
+});
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const diff=(a,b)=>Math.round((parse(ymd(a))-parse(ymd(b)))/864e5);
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const curta=d=>d.getDate()+" "+MES[d.getMonth()];
+const longa=s=>parse(s).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const hoje=()=>ymd(new Date());
+
+let docs={}, loaded=false, editando=null, store=null;
+
+/* ---------- armazenamento ---------- */
+const LK="devocional-v1";
+const local={
+  load(){try{return JSON.parse(localStorage.getItem(LK)||"{}")}catch(e){return {}}},
+  save(){try{localStorage.setItem(LK,JSON.stringify(docs))}catch(e){}},
+  async set(id,o){docs[id]=o;this.save();render()},
+  async del(id){delete docs[id];this.save();render()}
+};
+function setStatus(t){$("status").textContent=t;$("status").hidden=!t}
+
+async function iniciar(){
+  render();
+  let db=null,uid=null;
+  const limite=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+  try{
+    const c=window.claude;
+    if(c&&c.use){
+      db=await limite(c.use("db"),8000);
+      const u=db&&await limite(c.use("user"),5000);
+      uid=u&&await limite(u.id(),5000);
+    }
+  }catch(e){db=null}
+  if(!db||!uid){
+    docs=local.load();loaded=true;store=local;
+    setStatus("");$("backup").hidden=false;
+    render();return;
+  }
+  const base="data/users/"+uid;
+  const timer=setTimeout(()=>{if(!loaded)setStatus("Está demorando para carregar. Verifique sua conexão.")},10000);
+  store={
+    async set(id,o){docs[id]=o;render();try{await db.doc(base+"/"+id).set(o)}catch(e){setStatus("Não consegui salvar. Tente de novo.")}},
+    async del(id){delete docs[id];render();try{await db.doc(base+"/"+id).delete()}catch(e){setStatus("Não consegui apagar. Tente de novo.")}}
+  };
+  db.collection(base).onSnapshot(s=>{
+    clearTimeout(timer);
+    const n={};s.docs.forEach(d=>{n[d.id]={...d.data()}});
+    docs=n;loaded=true;setStatus("");render();
+  },e=>{clearTimeout(timer);setStatus("Não consegui carregar seus dados agora.")});
+}
+
+/* ---------- cálculos ---------- */
+const de=k=>Object.entries(docs).filter(([,v])=>v&&v.k===k);
+function inicio(){return docs.settings&&docs.settings.inicio}
+function lidos(){const s=new Set();de("r").forEach(([,v])=>s.add(v.dia));return s}
+function sequencia(){
+  const dias=new Set();de("r").forEach(([,v])=>v.em&&dias.add(v.em));de("e").forEach(([,v])=>v.data&&dias.add(v.data));
+  let d=new Date();if(!dias.has(ymd(d)))d=addD(d,-1);
+  let n=0;while(dias.has(ymd(d))){n++;d=addD(d,-1)}
+  return n;
+}
+
+/* ---------- desenho ---------- */
+function render(){
+  $("hoje-data").textContent=longa(hoje()).replace(/^./,c=>c.toUpperCase());
+  const s=sequencia();$("streak-n").textContent=s;$("streak-t").innerHTML=(s===1?"dia":"dias")+"<br>seguidos";
+  renderLeitura();renderDiario();renderPlano();renderOracao();
+}
+
+function renderLeitura(){
+  const el=$("leitura");
+  if(!loaded){el.innerHTML='<div class="lbl">Leitura de hoje</div><div class="passage">…</div>';return}
+  const ini=inicio();
+  if(!ini){
+    const ano=addD(new Date(new Date().getFullYear()+1,0,1),0);
+    el.innerHTML=`<div class="lbl">Bíblia em 1 ano</div><div class="passage">Quando você quer começar?</div><div class="row"><button class="pri" data-ini="${ymd(new Date())}">Hoje</button><button class="sec" style="color:#fff;border-color:rgba(255,255,255,.35)" data-ini="${ymd(ano)}">1º de janeiro de ${ano.getFullYear()}</button></div>`;
+    return;
+  }
+  const d=diff(new Date(),parse(ini));const L=lidos();
+  if(d<0){el.innerHTML=`<div class="lbl">Bíblia em 1 ano</div><div class="passage">Seu plano começa em ${esc(curta(parse(ini)))}</div><div class="note" style="color:#e5d3ee">Faltam ${-d} dia${d===-1?"":"s"}. Primeira leitura: ${esc(PLANO[0])}.</div>`;return}
+  if(d>364){el.innerHTML=`<div class="lbl">Bíblia em 1 ano</div><div class="passage">O ano do plano terminou</div><div class="note" style="color:#e5d3ee">Você leu ${L.size} de 365 dias. Veja a aba Plano para completar o que faltou ou recomeçar com nova data.</div>`;return}
+  const atr=[];for(let i=0;i<d;i++)if(!L.has(i))atr.push(i);
+  const ok=L.has(d);
+  el.innerHTML=`<div class="lbl">Leitura de hoje · Dia ${d+1} de 365</div><div class="passage">${esc(PLANO[d])}</div>
+  <button class="${ok?"done":"pri"}" data-ler="${d}">${ok?"Lida ✓":"Marcar como lida"}</button>
+  ${atr.length?`<div class="late">Você tem ${atr.length} leitura${atr.length>1?"s":""} atrasada${atr.length>1?"s":""}. <a href="#" data-ir="plano">Ver no plano</a></div>`:""}`;
+}
+
+function renderDiario(){
+  const q=$("busca").value.trim().toLowerCase();
+  const ents=de("e").sort((a,b)=>(b[1].data+b[1].criado).localeCompare(a[1].data+a[1].criado))
+    .filter(([,v])=>!q||[v.ref,v.verso,v.reflexao,v.aplicacao,v.oracao].join(" ").toLowerCase().includes(q));
+  const P=(t,v)=>v?`<p><b>${t}</b>${esc(v)}</p>`:"";
+  $("lista-diario").innerHTML=ents.length?ents.map(([id,v])=>`<article class="card ent">
+    <div class="d">${esc(longa(v.data))}</div>
+    ${v.ref?`<h3>${esc(v.ref)}</h3>`:""}
+    ${v.verso?`<blockquote>${esc(v.verso)}</blockquote>`:""}
+    ${P("O que Deus me falou",v.reflexao)}${P("Como vou aplicar",v.aplicacao)}${P("Minha oração",v.oracao)}
+    <div class="row"><button class="mini" data-edit="${esc(id)}">Editar</button><button class="mini" data-apagar="${esc(id)}">Apagar</button></div>
+  </article>`).join(""):`<div class="vazio">${q?"Nada encontrado para essa busca.":"Seu diário ainda está vazio. Escreva a primeira anotação na aba Hoje."}</div>`;
+}
+
+let planoDesenhado="";
+function renderPlano(){
+  const ini=inicio(),L=lidos();
+  const pct=Math.round(L.size/365*100);
+  $("pct").textContent=pct+"%";$("pct-t").textContent=L.size+" de 365 dias lidos";$("barra").style.width=pct+"%";
+  if(ini&&document.activeElement!==$("inicio"))$("inicio").value=ini;
+  if(!ini&&document.activeElement!==$("inicio")&&!$("inicio").value)$("inicio").value=hoje();
+  const st=ini?parse(ini):null,atual=st?diff(new Date(),st):-1;
+  const chave=ini+"|"+[...L].sort().join(",");
+  if(chave===planoDesenhado)return;planoDesenhado=chave;
+  $("dias").innerHTML=PLANO.map((p,i)=>`<li class="${i===atual?"atual":""}" id="dia-${i}"><input type="checkbox" id="c${i}" data-dia="${i}" ${L.has(i)?"checked":""}><label for="c${i}"><span class="n">Dia ${i+1}${st?" · "+curta(addD(st,i)):""}</span><span class="${L.has(i)?"lido":""}">${esc(p)}</span></label></li>`).join("");
+}
+
+function renderOracao(){
+  const ps=de("p");
+  const at=ps.filter(([,v])=>!v.resp).sort((a,b)=>b[1].criado.localeCompare(a[1].criado));
+  const rs=ps.filter(([,v])=>v.resp).sort((a,b)=>b[1].resp.localeCompare(a[1].resp));
+  $("lista-ativa").innerHTML=at.length?at.map(([id,v])=>`<div class="pd"><div class="t">${esc(v.texto)}<div class="m">Desde ${esc(curta(parse(v.criado)))}</div></div><button class="mini" data-resp="${esc(id)}">Respondida</button><button class="mini" data-apagar="${esc(id)}" aria-label="Apagar pedido">Apagar</button></div>`).join(""):`<div class="vazio">Nenhum pedido ainda.</div>`;
+  $("lista-resp").innerHTML=rs.length?rs.map(([id,v])=>`<div class="pd resp"><span class="chk" aria-hidden="true">✓</span><div class="t">${esc(v.texto)}<div class="m">Respondida em ${esc(curta(parse(v.resp)))}</div></div><button class="mini" data-desfazer="${esc(id)}">Desfazer</button></div>`).join(""):`<div class="vazio">Quando Deus responder, marque aqui para lembrar da fidelidade dEle.</div>`;
+  $("hoje-oracoes").innerHTML=at.length?at.slice(0,5).map(([id,v])=>`<div class="pd"><div class="t">${esc(v.texto)}</div><button class="mini" data-resp="${esc(id)}">Respondida</button></div>`).join("")+(at.length>5?`<p class="note"><a href="#" data-ir="oracao">Ver todos os ${at.length}</a></p>`:""):`<div class="vazio">Adicione pedidos na aba <a href="#" data-ir="oracao">Oração</a>.</div>`;
+}
+
+/* ---------- ações ---------- */
+function ir(v){
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+  ["hoje","diario","plano","oracao"].forEach(x=>$("v-"+x).hidden=x!==v);
+  if(v==="plano"&&inicio()){const d=diff(new Date(),parse(inicio()));const li=$("dia-"+Math.max(0,Math.min(364,d)));li&&li.scrollIntoView({block:"center"})}
+  else scrollTo({top:0});
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>ir(b.dataset.v)));
+
+function marcar(dia,on){
+  if(!store)return;
+  if(on)store.set("r-"+dia,{k:"r",dia,em:hoje()});else store.del("r-"+dia);
+}
+
+let aApagar=null;
+function confirmar(id){
+  aApagar=id;const e=docs[id]&&docs[id].k==="e";
+  $("dlg-t").textContent=e?"Apagar esta anotação?":"Apagar este pedido?";
+  $("dlg-p").textContent="Isso não pode ser desfeito.";
+  $("dlg").hidden=false;$("dlg-no").focus();
+}
+$("dlg-no").addEventListener("click",()=>{$("dlg").hidden=true;aApagar=null});
+$("dlg-ok").addEventListener("click",()=>{if(aApagar&&store)store.del(aApagar);$("dlg").hidden=true;aApagar=null});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dlg").hidden){$("dlg").hidden=true;aApagar=null}});
+
+const CAMPOS=["ref","verso","reflexao","aplicacao","oracao"];
+function limparForm(){CAMPOS.forEach(c=>$("f-"+c).value="");editando=null;$("f-cancelar").hidden=true;$("form-titulo").textContent="Diário de hoje"}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-ini],[data-ler],[data-ir],[data-edit],[data-apagar],[data-resp],[data-desfazer]");if(!t)return;
+  const d=t.dataset;
+  if(d.ini){store&&store.set("settings",{...(docs.settings||{}),inicio:d.ini})}
+  else if(d.ler){const n=+d.ler;marcar(n,!lidos().has(n))}
+  else if(d.ir){e.preventDefault();ir(d.ir)}
+  else if(d.edit){const v=docs[d.edit];if(!v)return;editando=d.edit;CAMPOS.forEach(c=>$("f-"+c).value=v[c]||"");$("form-titulo").textContent="Editando: "+longa(v.data);$("f-cancelar").hidden=false;ir("hoje");setTimeout(()=>$("form-diario").scrollIntoView({block:"start"}),0)}
+  else if(d.apagar)confirmar(d.apagar);
+  else if(d.resp){const v=docs[d.resp];v&&store.set(d.resp,{...v,resp:hoje()})}
+  else if(d.desfazer){const v={...docs[d.desfazer]};delete v.resp;store.set(d.desfazer,v)}
+});
+
+$("dias").addEventListener("change",e=>{if(e.target.dataset.dia!=null)marcar(+e.target.dataset.dia,e.target.checked)});
+$("salvar-inicio").addEventListener("click",()=>{const v=$("inicio").value;if(v&&store)store.set("settings",{...(docs.settings||{}),inicio:v})});
+$("busca").addEventListener("input",renderDiario);
+$("f-cancelar").addEventListener("click",limparForm);
+
+$("form-diario").addEventListener("submit",e=>{
+  e.preventDefault();if(!store)return;
+  const o={k:"e"};CAMPOS.forEach(c=>o[c]=$("f-"+c).value.trim());
+  if(!CAMPOS.some(c=>o[c])){$("salvo").textContent="Escreva algo antes de salvar.";return}
+  if(editando&&docs[editando]){store.set(editando,{...docs[editando],...o})}
+  else{o.data=hoje();o.criado=new Date().toISOString();store.set("e-"+Date.now().toString(36),o)}
+  limparForm();$("salvo").textContent="Salvo no diário ✓";setTimeout(()=>$("salvo").textContent="",3000);
+});
+
+$("form-pedido").addEventListener("submit",e=>{
+  e.preventDefault();const t=$("p-texto").value.trim();if(!t||!store)return;
+  store.set("p-"+Date.now().toString(36),{k:"p",texto:t,criado:hoje()});$("p-texto").value="";
+});
+
+/* backup (modo local) */
+$("exportar").addEventListener("click",()=>{
+  const b=new Blob([JSON.stringify({app:"meu-devocional",v:1,docs},null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="devocional-backup-"+hoje()+".json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  $("backup-msg").textContent="Backup gerado. Guarde o arquivo em um lugar seguro (iCloud, e-mail ou WhatsApp para você mesmo).";
+});
+$("importar").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());const n=j&&j.docs;if(!n||typeof n!=="object")throw 0;
+    let c=0;for(const [id,v] of Object.entries(n)){if(v&&typeof v==="object"&&/^(settings|[erp]-)/.test(id)){docs[id]=v;c++}}
+    local.save();planoDesenhado="";render();
+    $("backup-msg").textContent=c+" itens importados. O que já existia neste aparelho foi mantido.";
+  }catch(err){$("backup-msg").textContent="Esse arquivo não parece ser um backup do devocional."}
+  e.target.value="";
+});
+
+/* virada do dia com o app aberto */
+let dia=hoje();setInterval(()=>{if(hoje()!==dia){dia=hoje();planoDesenhado="";render()}},60000);
+
+iniciar();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
